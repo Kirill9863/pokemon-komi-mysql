@@ -1,0 +1,30 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "5299.70"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "table": {
+        "table_name": "pokemon",
+        "access_type": "ALL",
+        "rows_examined_per_scan": 48427,
+        "rows_produced_per_join": 48427,
+        "filtered": "100.00",
+        "cost_info": {
+          "read_cost": "457.00",
+          "eval_cost": "4842.70",
+          "prefix_cost": "5299.70",
+          "data_read_per_join": "169M"
+        },
+        "used_columns": [
+          "record_id",
+          "name",
+          "lat",
+          "lon"
+        ]
+      }
+    }
+  }
+}

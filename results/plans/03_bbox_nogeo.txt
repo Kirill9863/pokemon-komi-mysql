@@ -1,0 +1,36 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "10896.11"
+    },
+    "table": {
+      "table_name": "pokemon",
+      "access_type": "range",
+      "possible_keys": [
+        "ix_pokemon_lat_lon"
+      ],
+      "key": "ix_pokemon_lat_lon",
+      "used_key_parts": [
+        "lat"
+      ],
+      "key_length": "16",
+      "rows_examined_per_scan": 24213,
+      "rows_produced_per_join": 2690,
+      "filtered": "11.11",
+      "index_condition": "((`dataset_nogeo`.`pokemon`.`lat` between 61 and 62) and (`dataset_nogeo`.`pokemon`.`lon` between 50 and 52))",
+      "cost_info": {
+        "read_cost": "8474.81",
+        "eval_cost": "269.01",
+        "prefix_cost": "10896.11",
+        "data_read_per_join": "9M"
+      },
+      "used_columns": [
+        "record_id",
+        "name",
+        "lat",
+        "lon"
+      ]
+    }
+  }
+}

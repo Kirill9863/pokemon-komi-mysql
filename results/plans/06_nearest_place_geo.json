@@ -1,0 +1,60 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "5314.20"
+    },
+    "table": {
+      "table_name": "p",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 48412,
+      "rows_produced_per_join": 48412,
+      "filtered": "100.00",
+      "cost_info": {
+        "read_cost": "473.00",
+        "eval_cost": "4841.20",
+        "prefix_cost": "5314.20",
+        "data_read_per_join": "170M"
+      },
+      "used_columns": [
+        "record_id",
+        "name",
+        "geom"
+      ]
+    },
+    "select_list_subqueries": [
+      {
+        "dependent": true,
+        "cacheable": false,
+        "query_block": {
+          "select_id": 2,
+          "cost_info": {
+            "query_cost": "2.85"
+          },
+          "ordering_operation": {
+            "using_temporary_table": true,
+            "using_filesort": true,
+            "table": {
+              "table_name": "pl",
+              "access_type": "ALL",
+              "rows_examined_per_scan": 26,
+              "rows_produced_per_join": 26,
+              "filtered": "100.00",
+              "cost_info": {
+                "read_cost": "0.25",
+                "eval_cost": "2.60",
+                "prefix_cost": "2.85",
+                "data_read_per_join": "9K"
+              },
+              "used_columns": [
+                "place_id",
+                "name",
+                "geom"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

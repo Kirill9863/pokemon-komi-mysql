@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS dataset_nogeo CHARACTER SET utf8mb4; USE dataset_nogeo;
+CREATE TABLE place(place_id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80) NOT NULL UNIQUE,lat DOUBLE NOT NULL,lon DOUBLE NOT NULL,CHECK(lat BETWEEN 59.5845 AND 67.5212),CHECK(lon BETWEEN 48.6812 AND 64.0467));
+CREATE TABLE pokemon_type(type_id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80) NOT NULL UNIQUE);
+CREATE TABLE ability(ability_id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) NOT NULL UNIQUE);
+CREATE TABLE pokemon(record_id VARCHAR(16) PRIMARY KEY,place_id INT NOT NULL,name VARCHAR(160) NOT NULL,name_ru VARCHAR(160) NOT NULL,number SMALLINT NOT NULL,level SMALLINT NOT NULL,hp SMALLINT NOT NULL,attack SMALLINT NOT NULL,defense SMALLINT NOT NULL,sp_atk SMALLINT NOT NULL,sp_def SMALLINT NOT NULL,speed SMALLINT NOT NULL,height_m DOUBLE,weight_kg DOUBLE,generation TINYINT NOT NULL,rarity VARCHAR(20) NOT NULL,spawn_chance DOUBLE,habitat VARCHAR(40),image_url VARCHAR(500),first_appearance DATE,description TEXT NOT NULL,lat DOUBLE NOT NULL,lon DOUBLE NOT NULL,FOREIGN KEY(place_id) REFERENCES place(place_id),CHECK(lat BETWEEN 59.5845 AND 67.5212),CHECK(lon BETWEEN 48.6812 AND 64.0467));
+CREATE TABLE pokemon_type_link(record_id VARCHAR(16),type_id INT,PRIMARY KEY(record_id,type_id),FOREIGN KEY(record_id) REFERENCES pokemon(record_id),FOREIGN KEY(type_id) REFERENCES pokemon_type(type_id));
+CREATE TABLE pokemon_ability(record_id VARCHAR(16),ability_id INT,PRIMARY KEY(record_id,ability_id),FOREIGN KEY(record_id) REFERENCES pokemon(record_id),FOREIGN KEY(ability_id) REFERENCES ability(ability_id));
+CREATE INDEX ix_pokemon_lat_lon ON pokemon(lat,lon); CREATE INDEX ix_pokemon_lat ON pokemon(lat);CREATE INDEX ix_pokemon_lon ON pokemon(lon);CREATE INDEX ix_pokemon_place ON pokemon(place_id);CREATE INDEX ix_pokemon_filters ON pokemon(generation,rarity,habitat);
+CREATE INDEX ix_place_lat_lon ON place(lat,lon);

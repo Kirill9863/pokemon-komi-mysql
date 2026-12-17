@@ -1,0 +1,43 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "3630.90"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "table": {
+        "table_name": "pokemon",
+        "access_type": "ref",
+        "possible_keys": [
+          "sx_pokemon_geom",
+          "ix_pokemon_filters"
+        ],
+        "key": "ix_pokemon_filters",
+        "used_key_parts": [
+          "generation"
+        ],
+        "key_length": "1",
+        "ref": [
+          "const"
+        ],
+        "rows_examined_per_scan": 24206,
+        "rows_produced_per_join": 4184,
+        "filtered": "17.29",
+        "cost_info": {
+          "read_cost": "1210.30",
+          "eval_cost": "418.45",
+          "prefix_cost": "3630.90",
+          "data_read_per_join": "14M"
+        },
+        "used_columns": [
+          "record_id",
+          "name",
+          "generation",
+          "geom"
+        ],
+        "attached_condition": "(mbrcontains(<cache>(st_geomfromtext('POLYGON((49.80 61.20,51.85 61.20,51.85 62.14,49.80 62.14,49.80 61.20))',4326,'axis-order=long-lat')),`dataset_geo`.`pokemon`.`geom`) and (st_distance_sphere(`dataset_geo`.`pokemon`.`geom`,<cache>(st_srid(point(50.82350158691406,61.668800354003906),4326))) <= 50000))"
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "33075.78"
+    },
+    "grouping_operation": {
+      "using_filesort": false,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "t",
+            "access_type": "index",
+            "possible_keys": [
+              "PRIMARY",
+              "name"
+            ],
+            "key": "name",
+            "used_key_parts": [
+              "name"
+            ],
+            "key_length": "322",
+            "rows_examined_per_scan": 18,
+            "rows_produced_per_join": 18,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "0.25",
+              "eval_cost": "1.80",
+              "prefix_cost": "2.05",
+              "data_read_per_join": "5K"
+            },
+            "used_columns": [
+              "type_id",
+              "name"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "l",
+            "access_type": "ref",
+            "possible_keys": [
+              "PRIMARY",
+              "type_id"
+            ],
+            "key": "type_id",
+            "used_key_parts": [
+              "type_id"
+            ],
+            "key_length": "4",
+            "ref": [
+              "dataset_nogeo.t.type_id"
+            ],
+            "rows_examined_per_scan": 4062,
+            "rows_produced_per_join": 73121,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "169.15",
+              "eval_cost": "7312.13",
+              "prefix_cost": "7483.33",
+              "data_read_per_join": "5M"
+            },
+            "used_columns": [
+              "record_id",
+              "type_id"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "p",
+            "access_type": "eq_ref",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "record_id"
+            ],
+            "key_length": "66",
+            "ref": [
+              "dataset_nogeo.l.record_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 73121,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "18280.32",
+              "eval_cost": "7312.13",
+              "prefix_cost": "33075.78",
+              "data_read_per_join": "256M"
+            },
+            "used_columns": [
+              "record_id",
+              "lat",
+              "lon"
+            ],
+            "attached_condition": "((<cache>((6371000 * 2)) * asin(sqrt((pow(sin((radians((`dataset_nogeo`.`p`.`lat` - 61.6688)) / 2)),2) + ((<cache>(cos(radians(61.6688))) * cos(radians(`dataset_nogeo`.`p`.`lat`))) * pow(sin((radians((`dataset_nogeo`.`p`.`lon` - 50.8235)) / 2)),2)))))) <= 100000)"
+          }
+        }
+      ]
+    }
+  }
+}

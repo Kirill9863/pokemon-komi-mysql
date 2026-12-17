@@ -1,0 +1,37 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "4222.16"
+    },
+    "table": {
+      "table_name": "pokemon",
+      "access_type": "range",
+      "possible_keys": [
+        "sx_pokemon_geom"
+      ],
+      "key": "sx_pokemon_geom",
+      "used_key_parts": [
+        "geom"
+      ],
+      "key_length": "34",
+      "rows_examined_per_scan": 9382,
+      "rows_produced_per_join": 115,
+      "filtered": "1.23",
+      "cost_info": {
+        "read_cost": "3283.96",
+        "eval_cost": "11.58",
+        "prefix_cost": "4222.16",
+        "data_read_per_join": "417K"
+      },
+      "used_columns": [
+        "record_id",
+        "name",
+        "lat",
+        "lon",
+        "geom"
+      ],
+      "attached_condition": "(mbrintersects(<cache>(st_geomfromtext('POLYGON((50 61,52 61,52 62,50 62,50 61))',4326,'axis-order=long-lat')),`dataset_geo`.`pokemon`.`geom`) and (`dataset_geo`.`pokemon`.`lat` between 61 and 62) and (`dataset_geo`.`pokemon`.`lon` between 50 and 52))"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "17934.15"
+    },
+    "grouping_operation": {
+      "using_temporary_table": true,
+      "using_filesort": false,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "p",
+            "access_type": "range",
+            "possible_keys": [
+              "PRIMARY",
+              "sx_pokemon_geom"
+            ],
+            "key": "sx_pokemon_geom",
+            "used_key_parts": [
+              "geom"
+            ],
+            "key_length": "34",
+            "rows_examined_per_scan": 14240,
+            "rows_produced_per_join": 14240,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "4984.26",
+              "eval_cost": "1424.00",
+              "prefix_cost": "6408.26",
+              "data_read_per_join": "50M"
+            },
+            "used_columns": [
+              "record_id",
+              "geom"
+            ],
+            "attached_condition": "(mbrcontains(<cache>(st_geomfromtext('POLYGON((48.70 60.80,52.95 60.80,52.95 62.55,48.70 62.55,48.70 60.80))',4326,'axis-order=long-lat')),`dataset_geo`.`p`.`geom`) and (st_distance_sphere(`dataset_geo`.`p`.`geom`,<cache>(st_srid(point(50.82350158691406,61.668800354003906),4326))) <= 100000))"
+          }
+        },
+        {
+          "table": {
+            "table_name": "l",
+            "access_type": "ref",
+            "possible_keys": [
+              "PRIMARY",
+              "type_id"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "record_id"
+            ],
+            "key_length": "66",
+            "ref": [
+              "dataset_geo.p.record_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 17669,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "3574.53",
+              "eval_cost": "1766.97",
+              "prefix_cost": "11749.76",
+              "data_read_per_join": "1M"
+            },
+            "used_columns": [
+              "record_id",
+              "type_id"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "t",
+            "access_type": "eq_ref",
+            "possible_keys": [
+              "PRIMARY",
+              "name"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "type_id"
+            ],
+            "key_length": "4",
+            "ref": [
+              "dataset_geo.l.type_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 17669,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "4417.42",
+              "eval_cost": "1766.97",
+              "prefix_cost": "17934.15",
+              "data_read_per_join": "5M"
+            },
+            "used_columns": [
+              "type_id",
+              "name"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

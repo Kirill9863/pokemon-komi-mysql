@@ -1,0 +1,42 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "3631.97"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "table": {
+        "table_name": "pokemon",
+        "access_type": "ref",
+        "possible_keys": [
+          "ix_pokemon_filters"
+        ],
+        "key": "ix_pokemon_filters",
+        "used_key_parts": [
+          "generation"
+        ],
+        "key_length": "1",
+        "ref": [
+          "const"
+        ],
+        "rows_examined_per_scan": 24213,
+        "rows_produced_per_join": 24213,
+        "filtered": "100.00",
+        "cost_info": {
+          "read_cost": "1210.67",
+          "eval_cost": "2421.30",
+          "prefix_cost": "3631.98",
+          "data_read_per_join": "84M"
+        },
+        "used_columns": [
+          "record_id",
+          "name",
+          "generation",
+          "lat",
+          "lon"
+        ]
+      }
+    }
+  }
+}

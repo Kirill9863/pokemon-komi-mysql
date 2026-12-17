@@ -1,0 +1,60 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "126363.09"
+    },
+    "grouping_operation": {
+      "using_temporary_table": true,
+      "using_filesort": false,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "pl",
+            "access_type": "ALL",
+            "possible_keys": [
+              "name"
+            ],
+            "rows_examined_per_scan": 26,
+            "rows_produced_per_join": 26,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "0.25",
+              "eval_cost": "2.60",
+              "prefix_cost": "2.85",
+              "data_read_per_join": "9K"
+            },
+            "used_columns": [
+              "place_id",
+              "name",
+              "lat",
+              "lon"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "p",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 48412,
+            "rows_produced_per_join": 1258712,
+            "filtered": "100.00",
+            "using_join_buffer": "hash join",
+            "cost_info": {
+              "read_cost": "489.04",
+              "eval_cost": "125871.20",
+              "prefix_cost": "126363.09",
+              "data_read_per_join": "4G"
+            },
+            "used_columns": [
+              "record_id",
+              "lat",
+              "lon"
+            ],
+            "attached_condition": "<if>(is_not_null_compl(p), ((`dataset_geo`.`p`.`lat` between (`dataset_geo`.`pl`.`lat` - 0.05) and (`dataset_geo`.`pl`.`lat` + 0.05)) and (`dataset_geo`.`p`.`lon` between (`dataset_geo`.`pl`.`lon` - 0.08) and (`dataset_geo`.`pl`.`lon` + 0.08))), true)"
+          }
+        }
+      ]
+    }
+  }
+}
